@@ -10,7 +10,7 @@ nonisolated extension InternalPageID {
 }
 
 /// Usage & Billing (``PageDescriptor/chiefUsage``) as an internal page tab, one per window. `usage.open` (the
-/// profile menu's Usage row, the palette) shows it in every build; `chief.openUsage` (the Chief's row menu in
+/// palette; the profile menu has no Usage row, #77827) shows it in every build; `chief.openUsage` (the Chief's row menu in
 /// Home) shows it too and is unavailable without a local Chief, where the page leaves the Chief section out.
 enum ChiefUsagePageTab {
     static let actionID: ActionID = "chief.openUsage"
