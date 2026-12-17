@@ -260763,6 +260763,23 @@
         }
       }
     },
+    "menu.window.alwaysOnTop": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Always on Top"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "常に手前に表示"
+          }
+        }
+      }
+    },
     "menu.window.taskManager": {
       "extractionState": "manual",
       "localizations": {
