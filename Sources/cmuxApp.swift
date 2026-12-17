@@ -44,6 +44,7 @@ struct cmuxApp: App {
     private var chiefEnabled = ChiefCatalogSection().enabled.defaultValue
     @State private var aboutWindowController: AboutWindowController?
     @State private var browserFocusModeMenuRevision = 0
+    @State private var alwaysOnTopMenuRevision = 0
     @State private var browserAvailabilityMenuRevision = 0
     @State var historyMenuCoordinator: HistoryMenuCoordinator
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
@@ -1105,6 +1106,18 @@ struct cmuxApp: App {
             Button(String(localized: "menu.window.taskManager", defaultValue: "Task Manager...")) {
                 TaskManagerWindowController.shared.show()
             }
+            // Revision read forces menu rebuild so the checkmark tracks the key window.
+            let _ = alwaysOnTopMenuRevision
+            Toggle(
+                String(localized: "menu.window.alwaysOnTop", defaultValue: "Always on Top"),
+                isOn: Binding(
+                    get: { NSApp.keyWindow?.level == .floating },
+                    set: { isOn in
+                        NSApp.keyWindow?.level = isOn ? .floating : .normal
+                        alwaysOnTopMenuRevision += 1
+                    }
+                )
+            )
         }
         helpCommands
         historyCommands
